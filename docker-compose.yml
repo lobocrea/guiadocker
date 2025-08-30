@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:80"
+      # el de la izquierda es el puerto del host y el de la derecha es el puerto del contenedor
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
